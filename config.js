@@ -15,7 +15,7 @@ window.CONFIG = {
   photo: "images/photo.jpg",
 
   // 분홍색 제목
-  title: "감사의 마음을 전합니다.",
+  // title: "감사의 마음을 전합니다.",
 
   // 본문: 한 줄에 하나씩. 빈 줄을 넣고 싶으면 "" 를 넣으세요
   message: [
