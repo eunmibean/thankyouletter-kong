@@ -6,7 +6,7 @@
 window.CONFIG = {
 
   // 브라우저 탭 · 카톡 공유 시 보이는 제목
-  pageTitle: "감사장",
+  pageTitle: "감사인사",
 
   // 처음 열릴 때 타자 치듯 나오는 문구 (빈 칸 "" 으로 두면 생략)
   loadingText: "축하해주셔 감사합니다.",
@@ -37,5 +37,20 @@ window.CONFIG = {
 
   // 배경음악 (선택): music 폴더에 mp3를 넣고 파일 이름을 적으세요
   // 음악을 쓰지 않으려면 "" 로 두세요
-  music: ""
+  music: "",
+
+  /* ---------- 카카오톡 공유 (설정 방법은 수정방법.md 참고) ---------- */
+
+  // 카카오 개발자 사이트의 JavaScript 키 (비워두면 공유 버튼이 '링크 복사'로 작동)
+  kakaoKey: "98c27a328c602d2be863fca1aa4d0810",
+
+  // 인터넷에 올린 사이트 주소 (카카오에 등록한 도메인과 같아야 함)
+  // 예: "https://thankyou.netlify.app"
+  siteUrl: "",
+
+  // 카톡 카드에 보이는 제목 · 설명 · 사진 · 버튼 글자
+  shareTitle: "감사의 마음을 전합니다",
+  shareDescription: "공경택 · 박찬옥 올림",
+  shareImage: "images/photo.jpg",
+  shareButton: "감사인사 보기"
 };

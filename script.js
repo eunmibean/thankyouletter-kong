@@ -55,12 +55,41 @@
     });
   }
 
-  // 공유하기
-  $("shareBtn").addEventListener("click", async () => {
-    const data = { title: document.title, url: location.href };
-    if (navigator.share) { try { await navigator.share(data); } catch (_) {} return; }
-    try { await navigator.clipboard.writeText(location.href); } catch (_) {}
+  // 카카오톡 공유하기
+  const pageUrl = C.siteUrl || location.href.split("#")[0];
+  const absUrl = (p) => { try { return new URL(p, pageUrl).href; } catch (_) { return p; } };
+
+  let kakaoReady = false;
+  if (C.kakaoKey && window.Kakao) {
+    try {
+      if (!Kakao.isInitialized()) Kakao.init(C.kakaoKey);
+      kakaoReady = Kakao.isInitialized();
+    } catch (e) { console.warn("카카오 초기화 실패:", e); }
+  }
+
+  const copyLink = async () => {
+    try { await navigator.clipboard.writeText(pageUrl); } catch (_) {}
     $("toast").classList.add("show");
     setTimeout(() => $("toast").classList.remove("show"), 1800);
+  };
+
+  $("shareBtn").addEventListener("click", () => {
+    if (!kakaoReady) return copyLink(); // 키가 없으면 링크 복사
+    const link = { mobileWebUrl: pageUrl, webUrl: pageUrl };
+    try {
+      Kakao.Share.sendDefault({
+        objectType: "feed",
+        content: {
+          title: C.shareTitle || C.title || document.title,
+          description: C.shareDescription || "",
+          imageUrl: absUrl(C.shareImage || C.photo),
+          link
+        },
+        buttons: [{ title: C.shareButton || "감사장 보기", link }]
+      });
+    } catch (e) {
+      console.warn("카카오 공유 실패:", e);
+      copyLink();
+    }
   });
 })();
